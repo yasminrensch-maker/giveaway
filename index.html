@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Win ChatGPT Plus</title>
-<meta name="claude:search" content="A short raffle entry form for an expo booth giveaway: win a free year of ChatGPT Plus. Visitors confirm they follow the company on Instagram and LinkedIn, then enter their name, work email and business. Clean white page with blue accents, one calm column, pill buttons, phone-first.">
+<meta name="claude:search" content="A short raffle entry form for an expo booth giveaway: win a free year of ChatGPT Plus. Visitors confirm they follow the company on Instagram and LinkedIn, then enter their name and work email. Clean white page with blue accents, one calm column, pill buttons, phone-first.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;500&family=Geist:wght@400;500;600&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
@@ -140,8 +140,6 @@ iframe[name=gf]{display:none}
       <div class="field" id="fEmail"><label for="email">Your work email <span class="req">*</span></label>
         <input id="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" required>
         <div class="msg" id="emailMsg">Please use your work email, not Gmail, Yahoo, iCloud, etc.</div></div>
-      <div class="field" id="fBiz"><label for="biz">Your business <span class="req">*</span></label>
-        <input id="biz" type="text" autocomplete="organization" required><div class="msg">Please add your business name.</div></div>
       <div class="field"><label>What eats up your week? <span class="opt">(optional, pick any)</span></label>
         <div class="pills" id="tasks">
           <button type="button" class="pill" data-task="Email and inbox">Email and inbox</button>
@@ -181,7 +179,7 @@ iframe[name=gf]{display:none}
 <script>
 {
 const GF="https://docs.google.com/forms/d/e/1FAIpQLSfXgIsizscQYgitbHZZxIDJ1GYuJ81CyHS3K-wTh0vradFG_w/";
-const E={follow:"entry.1064461033",name:"entry.2078938724",email:"entry.1423382335",biz:"entry.712757759",task:"entry.706334653",cur:"entry.1433882188"};
+const E={follow:"entry.1064461033",name:"entry.2078938724",email:"entry.1423382335",task:"entry.706334653",cur:"entry.1433882188"};
 const PERSONAL=["gmail","googlemail","yahoo","ymail","rocketmail","hotmail","outlook","live","msn","aol","icloud","me","mac","protonmail","proton","pm","gmx","yandex","hey"];
 const PERSONAL_FULL=["mail.com","zoho.com","comcast.net","verizon.net","att.net","sbcglobal.net","optonline.net","optimum.net","cox.net","charter.net","earthlink.net","aim.com"];
 const $=id=>document.getElementById(id);
@@ -217,12 +215,12 @@ function emailOk(v){
 }
 function check(){
   let ok=true;
-  for(const [f,i] of [['fName','name'],['fBiz','biz']]){const bad=!$(i).value.trim();$(f).classList.toggle('bad',bad);if(bad)ok=false}
+  for(const [f,i] of [['fName','name']]){const bad=!$(i).value.trim();$(f).classList.toggle('bad',bad);if(bad)ok=false}
   const em=emailOk($('email').value);$('emailMsg').textContent=em||$('emailMsg').textContent;$('fEmail').classList.toggle('bad',!!em);if(em)ok=false;
   return ok;
 }
-['name','email','biz'].forEach(i=>$(i).addEventListener('input',()=>{if($(i).closest('.field').classList.contains('bad'))check()}));
-function vals(){return{follow:"Yes",name:$('name').value.trim(),email:$('email').value.trim(),biz:$('biz').value.trim(),task:[...tasks].join(', '),cur}}
+['name','email'].forEach(i=>$(i).addEventListener('input',()=>{if($(i).closest('.field').classList.contains('bad'))check()}));
+function vals(){return{follow:"Yes",name:$('name').value.trim(),email:$('email').value.trim(),task:[...tasks].join(', '),cur}}
 $('f').addEventListener('submit',e=>{
   e.preventDefault();
   if(!check()){document.querySelector('.field.bad input')?.focus();return}
