@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Win ChatGPT Plus</title>
+<meta name="claude:search" content="A short raffle entry form for an expo booth giveaway: win a free year of ChatGPT Plus. Visitors confirm they follow the company on Instagram and LinkedIn, then enter their name, work email and business. Clean white page with blue accents, one calm column, pill buttons, phone-first.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;500&family=Geist:wght@400;500;600&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly, quick, booth-side; it should feel like the oceancrest.ai site.
+   IDEA: a raffle ticket you fill in on your phone at the table.
+   PICTURE: the prize card (ChatGPT Plus, 12 months) at the top, then the form itself.
+   COLOUR and TYPE: white paper, ink #16202E, blue #2563EB; Archivo 300 headlines, Geist body.
+   LAYOUT: one centred column of about 520px, one step per screen, big tap targets. */
+:root{color-scheme:light;
+--bg:light-dark(#ffffff,#0e1622);--ink:light-dark(#16202e,#eef2f7);--muted:light-dark(#555761,#a3adbb);
+--line:light-dark(#e4e4e7,#273244);--blue:#2563eb;--blueInk:light-dark(#2563eb,#7aa5ff);--card:light-dark(#ffffff,#152031);
+--foam:light-dark(#eef8f6,#12302b);--soft:light-dark(#f4f7fd,#172338);--err:light-dark(#c2410c,#ff9a6b);--errBg:light-dark(#fff3ec,#3a1d10)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,-apple-system,sans-serif;overflow-x:clip}
+.wrap{max-width:560px;margin:0 auto;padding:22px 18px 40px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}
+.logo{height:22px;width:auto}
+:root[data-theme=dark] .logo, .dark-only{}
+.tag{font:500 11px/1 "Geist Mono",monospace;letter-spacing:.08em;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:7px 10px;white-space:nowrap}
+.prize{position:relative;border-radius:24px;background:var(--blue);color:#fff;padding:24px 22px 22px;overflow:hidden}
+.prize::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.22) 1.2px,transparent 1.3px);background-size:16px 16px;mask-image:linear-gradient(120deg,transparent 35%,#000 100%);-webkit-mask-image:linear-gradient(120deg,transparent 35%,#000 100%)}
+.prize h1{position:relative;font:300 clamp(32px,8.5vw,44px)/1.05 Archivo,sans-serif;letter-spacing:-.03em;margin:0 0 18px;text-wrap:balance}
+.ticket{position:relative;display:flex;align-items:center;gap:14px;background:#fff;color:#16202e;border-radius:16px;padding:14px 16px;box-shadow:0 10px 30px rgba(10,30,80,.25)}
+.ticket img{width:40px;height:40px;flex:none}
+.ticket b{display:block;font:500 22px/1.1 Archivo,sans-serif;letter-spacing:-.02em}
+.ticket b span{color:#10a37f}
+.ticket small{color:#555761;font-size:14px}
+.ticket .amt{margin-left:auto;text-align:right;font:500 12px/1.3 "Geist Mono",monospace;color:#555761;white-space:nowrap}
+.steps{display:flex;gap:6px;margin:24px 0 18px}
+.steps i{flex:1;height:4px;border-radius:4px;background:var(--line);transition:background .3s}
+.steps i.on{background:var(--blue)}
+.screen{display:none;animation:in .35s ease}
+.screen.show{display:block}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.screen{animation:none}.steps i{transition:none}}
+h2{font:300 28px/1.12 Archivo,sans-serif;letter-spacing:-.025em;margin:0 0 8px;text-wrap:balance}
+p.lead{color:var(--muted);margin:0 0 20px}
+.choices{display:grid;gap:10px}
+.choice{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:14px 18px;border:1.5px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);font:500 17px/1.3 Geist,sans-serif;text-align:left;cursor:pointer}
+.choice:hover{border-color:var(--blue)}
+.choice .dot{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);flex:none}
+.choice.sel{border-color:var(--blue);background:var(--soft)}.choice.sel .dot{border:7px solid var(--blue)}
+.handles{display:grid;gap:10px;margin:4px 0 20px}
+.handle{display:flex;align-items:center;gap:14px;padding:14px 16px;border:1.5px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);text-decoration:none;min-height:64px}
+.handle:hover{border-color:var(--blue)}
+.handle svg{width:34px;height:34px;flex:none}
+.handle b{display:block;font-weight:600}
+.handle small{color:var(--muted);font-size:14px}
+.handle .go{margin-left:auto;font:500 13px/1 Geist,sans-serif;color:var(--blueInk);white-space:nowrap}
+label{display:block;font-weight:500;margin:0 0 6px}
+label .req{color:var(--err)}label .opt{color:var(--muted);font-weight:400}
+.field{margin-bottom:18px}
+input[type=text],input[type=email],textarea{width:100%;font:16px/1.4 Geist,sans-serif;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;min-height:52px}
+textarea{min-height:84px;resize:vertical}
+input:focus,textarea:focus,.choice:focus-visible,.btn:focus-visible,.handle:focus-visible{outline:3px solid color-mix(in srgb,var(--blue) 40%,transparent);outline-offset:2px;border-color:var(--blue)}
+.field.bad input{border-color:var(--err);background:var(--errBg)}
+.msg{display:none;color:var(--err);font-size:14px;margin-top:6px}
+.field.bad .msg{display:block}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{min-height:44px;padding:10px 16px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:500 15px Geist,sans-serif;cursor:pointer}
+.pill.sel{background:var(--blue);border-color:var(--blue);color:#fff}
+.row{display:flex;gap:10px;align-items:center;margin-top:24px}
+.btn{min-height:52px;padding:0 26px;border-radius:99px;border:0;background:var(--blue);color:#fff;font:600 16px Geist,sans-serif;cursor:pointer;flex:1}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.ghost{flex:none;background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.note{font-size:14px;color:var(--muted);margin-top:18px}
+.done{text-align:center;padding:12px 0}
+.done .check{width:76px;height:76px;margin:6px auto 18px;border-radius:50%;background:var(--foam);display:grid;place-items:center}
+.done .check svg{width:38px;height:38px}
+.done .when{display:inline-block;margin-top:6px;font:500 13px/1 "Geist Mono",monospace;letter-spacing:.06em;border:1px solid var(--line);border-radius:99px;padding:9px 14px}
+.fallback{display:none;margin-top:18px;padding:14px 16px;border-radius:14px;background:var(--soft);font-size:15px}
+.fallback a{color:var(--blueInk);font-weight:600}
+footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+iframe[name=gf]{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img class="logo" alt="OceanCrest.AI" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MjIuOTY1IDk0LjkwNSIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJPY2VhbkNyZXN0LkFJIj48dGl0bGU+T2NlYW5DcmVzdC5BSTwvdGl0bGU+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTcuNzM0MiAtMjUuNTc4MCkgc2NhbGUoMi4yMDk3NjUpIiBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+PHBhdGggZD0iTTYgMjIgQzE1IDEyLCAyNSAxMiwgMzIgMTkgQzM5IDI2LCA0OSAyNiwgNTggMTciIHN0cm9rZT0iIzI1NjNlYiIvPjxwYXRoIGQ9Ik02IDM2IEMxNSAyNiwgMjUgMjYsIDMyIDMzIEMzOSA0MCwgNDkgNDAsIDU4IDMxIiBzdHJva2U9IiMxNjIwMmUiLz48cGF0aCBkPSJNNiA1MCBDMTUgNDAsIDI1IDQwLCAzMiA0NyBDMzkgNTQsIDQ5IDU0LCA1OCA0NSIgc3Ryb2tlPSIjYjNiOGJmIi8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE1MS4yNjQ2IDEyLjMwMjUpIj48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwIDcwLjMpIj48cGF0aCBkPSJNIDQwLjEgMS4xIEwgNDAuMSAxLjEgUSAzMi40IDEuMSAyNS43NSAtMS43IFEgMTkuMSAtNC41IDE0LjE1IC05LjQ1IFEgOS4yIC0xNC40IDYuNCAtMjEuMDUgUSAzLjYgLTI3LjcgMy42IC0zNS4zIEwgMy42IC0zNS4zIFEgMy42IC00Mi45IDYuMzUgLTQ5LjQ1IFEgOS4xIC01NiAxNC4wNSAtNjAuOTUgUSAxOSAtNjUuOSAyNS42IC02OC42NSBRIDMyLjIgLTcxLjQgMzkuOSAtNzEuNCBMIDM5LjkgLTcxLjQgUSA0Ny43IC03MS40IDU0LjMgLTY4LjY1IFEgNjAuOSAtNjUuOSA2NS44NSAtNjAuOTUgUSA3MC44IC01NiA3My42IC00OS40IFEgNzYuNCAtNDIuOCA3Ni40IC0zNS4yIEwgNzYuNCAtMzUuMiBRIDc2LjQgLTI3LjYgNzMuNiAtMjEgUSA3MC44IC0xNC40IDY1Ljg1IC05LjQ1IFEgNjAuOSAtNC41IDU0LjM1IC0xLjcgUSA0Ny44IDEuMSA0MC4xIDEuMSBNIDM5LjkgLTExLjYgTCAzOS45IC0xMS42IFEgNDYuNyAtMTEuNiA1MS43IC0xNC42IFEgNTYuNyAtMTcuNiA1OS41NSAtMjIuOSBRIDYyLjQgLTI4LjIgNjIuNCAtMzUuMyBMIDYyLjQgLTM1LjMgUSA2Mi40IC00MC41IDYwLjggLTQ0LjggUSA1OS4yIC00OS4xIDU2LjIgLTUyLjI1IFEgNTMuMiAtNTUuNCA0OS4xIC01Ny4xIFEgNDUgLTU4LjggMzkuOSAtNTguOCBMIDM5LjkgLTU4LjggUSAzMy4zIC01OC44IDI4LjI1IC01NS44NSBRIDIzLjIgLTUyLjkgMjAuMzUgLTQ3LjYgUSAxNy41IC00Mi4zIDE3LjUgLTM1LjMgTCAxNy41IC0zNS4zIFEgMTcuNSAtMzAgMTkuMTUgLTI1LjYgUSAyMC44IC0yMS4yIDIzLjc1IC0xOC4xIFEgMjYuNyAtMTUgMzAuODUgLTEzLjMgUSAzNSAtMTEuNiAzOS45IC0xMS42IiBmaWxsPSIjMTYyMDJlIi8+PHBhdGggZD0iTSAxMDguNiAxIEwgMTA4LjYgMSBRIDEwMS4yIDEgOTUuMyAtMi4zIFEgODkuNCAtNS42IDg2IC0xMS4zIFEgODIuNiAtMTcgODIuNiAtMjQuMSBMIDgyLjYgLTI0LjEgUSA4Mi42IC0zMS4zIDg2IC0zNyBRIDg5LjQgLTQyLjcgOTUuMzUgLTQ2LjA1IFEgMTAxLjMgLTQ5LjQgMTA4LjYgLTQ5LjQgTCAxMDguNiAtNDkuNCBRIDExNC4zIC00OS40IDExOS4xIC00Ny4zIFEgMTIzLjkgLTQ1LjIgMTI3LjQgLTQxLjMgTCAxMjcuNCAtNDEuMyBMIDExOSAtMzIuOCBRIDExNy4xIC0zNC45IDExNC40NSAtMzYgUSAxMTEuOCAtMzcuMSAxMDguNiAtMzcuMSBMIDEwOC42IC0zNy4xIFEgMTA1IC0zNy4xIDEwMi4xNSAtMzUuNDUgUSA5OS4zIC0zMy44IDk3LjY1IC0zMC45NSBRIDk2IC0yOC4xIDk2IC0yNC4yIEwgOTYgLTI0LjIgUSA5NiAtMjAuNCA5Ny42NSAtMTcuNDUgUSA5OS4zIC0xNC41IDEwMi4xNSAtMTIuODUgUSAxMDUgLTExLjIgMTA4LjYgLTExLjIgTCAxMDguNiAtMTEuMiBRIDExMS45IC0xMS4yIDExNC41NSAtMTIuMzUgUSAxMTcuMiAtMTMuNSAxMTkuMSAtMTUuNyBMIDExOS4xIC0xNS43IEwgMTI3LjYgLTcuMiBRIDEyMy45IC0zLjIgMTE5LjEgLTEuMSBRIDExNC4zIDEgMTA4LjYgMSIgZmlsbD0iIzE2MjAyZSIvPjxwYXRoIGQ9Ik0gMTU3IDEgTCAxNTcgMSBRIDE0OS40IDEgMTQzLjUgLTIuMjUgUSAxMzcuNiAtNS41IDEzNC4xNSAtMTEuMiBRIDEzMC43IC0xNi45IDEzMC43IC0yNC4yIEwgMTMwLjcgLTI0LjIgUSAxMzAuNyAtMzEuNCAxMzQuMDUgLTM3LjA1IFEgMTM3LjQgLTQyLjcgMTQzLjIgLTQ2LjA1IFEgMTQ5IC00OS40IDE1Ni4xIC00OS40IEwgMTU2LjEgLTQ5LjQgUSAxNjMuMSAtNDkuNCAxNjguNDUgLTQ2LjI1IFEgMTczLjggLTQzLjEgMTc2Ljg1IC0zNy42NSBRIDE3OS45IC0zMi4yIDE3OS45IC0yNS4zIEwgMTc5LjkgLTI1LjMgUSAxNzkuOSAtMjQgMTc5Ljc1IC0yMi42NSBRIDE3OS42IC0yMS4zIDE3OS4yIC0xOS42IEwgMTc5LjIgLTE5LjYgTCAxMzguNiAtMTkuNSBMIDEzOC42IC0yOS4zIEwgMTczLjEgLTI5LjQgTCAxNjcuOCAtMjUuMyBRIDE2Ny42IC0yOS42IDE2Ni4yNSAtMzIuNSBRIDE2NC45IC0zNS40IDE2Mi4zNSAtMzYuOTUgUSAxNTkuOCAtMzguNSAxNTYuMSAtMzguNSBMIDE1Ni4xIC0zOC41IFEgMTUyLjIgLTM4LjUgMTQ5LjMgLTM2Ljc1IFEgMTQ2LjQgLTM1IDE0NC44NSAtMzEuODUgUSAxNDMuMyAtMjguNyAxNDMuMyAtMjQuNCBMIDE0My4zIC0yNC40IFEgMTQzLjMgLTIwIDE0NC45NSAtMTYuNzUgUSAxNDYuNiAtMTMuNSAxNDkuNyAtMTEuNzUgUSAxNTIuOCAtMTAgMTU2LjkgLTEwIEwgMTU2LjkgLTEwIFEgMTYwLjYgLTEwIDE2My42IC0xMS4yNSBRIDE2Ni42IC0xMi41IDE2OC44IC0xNSBMIDE2OC44IC0xNSBMIDE3Ni41IC03LjMgUSAxNzMgLTMuMiAxNjcuOTUgLTEuMSBRIDE2Mi45IDEgMTU3IDEiIGZpbGw9IiMxNjIwMmUiLz48cGF0aCBkPSJNIDIwOC4yIDEgTCAyMDguMiAxIFEgMjAxLjYgMSAxOTYuMyAtMi4zIFEgMTkxIC01LjYgMTg4IC0xMS4zIFEgMTg1IC0xNyAxODUgLTI0LjEgTCAxODUgLTI0LjEgUSAxODUgLTMxLjMgMTg4IC0zNyBRIDE5MSAtNDIuNyAxOTYuMyAtNDYgUSAyMDEuNiAtNDkuMyAyMDguMiAtNDkuMyBMIDIwOC4yIC00OS4zIFEgMjEzLjQgLTQ5LjMgMjE3LjUgLTQ3LjIgUSAyMjEuNiAtNDUuMSAyMjQuMDUgLTQxLjM1IFEgMjI2LjUgLTM3LjYgMjI2LjcgLTMyLjkgTCAyMjYuNyAtMzIuOSBMIDIyNi43IC0xNS41IFEgMjI2LjUgLTEwLjcgMjI0LjA1IC03IFEgMjIxLjYgLTMuMyAyMTcuNSAtMS4xNSBRIDIxMy40IDEgMjA4LjIgMSBNIDIxMC42IC0xMS4xIEwgMjEwLjYgLTExLjEgUSAyMTYuMSAtMTEuMSAyMTkuNSAtMTQuNzUgUSAyMjIuOSAtMTguNCAyMjIuOSAtMjQuMiBMIDIyMi45IC0yNC4yIFEgMjIyLjkgLTI4IDIyMS4zNSAtMzAuOTUgUSAyMTkuOCAtMzMuOSAyMTcuMDUgLTM1LjU1IFEgMjE0LjMgLTM3LjIgMjEwLjYgLTM3LjIgTCAyMTAuNiAtMzcuMiBRIDIwNyAtMzcuMiAyMDQuMjUgLTM1LjU1IFEgMjAxLjUgLTMzLjkgMTk5Ljk1IC0zMC45NSBRIDE5OC40IC0yOCAxOTguNCAtMjQuMiBMIDE5OC40IC0yNC4yIFEgMTk4LjQgLTIwLjMgMTk5Ljk1IC0xNy4zNSBRIDIwMS41IC0xNC40IDIwNC4yNSAtMTIuNzUgUSAyMDcgLTExLjEgMjEwLjYgLTExLjEgTSAyMzUuMiAwIEwgMjIyLjIgMCBMIDIyMi4yIC0xMyBMIDIyNC4zIC0yNC44IEwgMjIyLjIgLTM2LjQgTCAyMjIuMiAtNDguMyBMIDIzNS4yIC00OC4zIEwgMjM1LjIgMCIgZmlsbD0iIzE2MjAyZSIvPjxwYXRoIGQ9Ik0gMjkyLjQgMCBMIDI3OS4zIDAgTCAyNzkuMyAtMjcuNyBRIDI3OS4zIC0zMiAyNzYuNiAtMzQuNyBRIDI3My45IC0zNy40IDI2OS42IC0zNy40IEwgMjY5LjYgLTM3LjQgUSAyNjYuOCAtMzcuNCAyNjQuNiAtMzYuMiBRIDI2Mi40IC0zNSAyNjEuMTUgLTMyLjggUSAyNTkuOSAtMzAuNiAyNTkuOSAtMjcuNyBMIDI1OS45IC0yNy43IEwgMjU0LjggLTMwLjMgUSAyNTQuOCAtMzYgMjU3LjI1IC00MC4yNSBRIDI1OS43IC00NC41IDI2NC4wNSAtNDYuOSBRIDI2OC40IC00OS4zIDI3My45IC00OS4zIEwgMjczLjkgLTQ5LjMgUSAyNzkuMiAtNDkuMyAyODMuNCAtNDYuNjUgUSAyODcuNiAtNDQgMjkwIC0zOS43NSBRIDI5Mi40IC0zNS41IDI5Mi40IC0zMC42IEwgMjkyLjQgLTMwLjYgTCAyOTIuNCAwIE0gMjU5LjkgMCBMIDI0Ni44IDAgTCAyNDYuOCAtNDguMyBMIDI1OS45IC00OC4zIEwgMjU5LjkgMCIgZmlsbD0iIzE2MjAyZSIvPjxwYXRoIGQ9Ik0gMzM3IDEgTCAzMzcgMSBRIDMyOS4zIDEgMzIyLjcgLTEuNzUgUSAzMTYuMSAtNC41IDMxMS4xNSAtOS40NSBRIDMwNi4yIC0xNC40IDMwMy41NSAtMjEgUSAzMDAuOSAtMjcuNiAzMDAuOSAtMzUuMiBMIDMwMC45IC0zNS4yIFEgMzAwLjkgLTQyLjggMzAzLjU1IC00OS40IFEgMzA2LjIgLTU2IDMxMS4xNSAtNjAuOSBRIDMxNi4xIC02NS44IDMyMi42NSAtNjguNiBRIDMyOS4yIC03MS40IDMzNyAtNzEuNCBMIDMzNyAtNzEuNCBRIDM0NS40IC03MS40IDM1MS44IC02OC42NSBRIDM1OC4yIC02NS45IDM2My4xIC02MS4xIEwgMzYzLjEgLTYxLjEgTCAzNTMuOSAtNTEuOSBRIDM1MSAtNTUuMSAzNDYuOCAtNTYuOSBRIDM0Mi42IC01OC43IDMzNyAtNTguNyBMIDMzNyAtNTguNyBRIDMzMi4xIC01OC43IDMyOC4wNSAtNTcuMDUgUSAzMjQgLTU1LjQgMzIxIC01Mi4yNSBRIDMxOCAtNDkuMSAzMTYuNCAtNDQuNzUgUSAzMTQuOCAtNDAuNCAzMTQuOCAtMzUuMiBMIDMxNC44IC0zNS4yIFEgMzE0LjggLTI5LjkgMzE2LjQgLTI1LjYgUSAzMTggLTIxLjMgMzIxIC0xOC4xNSBRIDMyNCAtMTUgMzI4LjA1IC0xMy4zIFEgMzMyLjEgLTExLjYgMzM3IC0xMS42IEwgMzM3IC0xMS42IFEgMzQyLjkgLTExLjYgMzQ3LjE1IC0xMy40IFEgMzUxLjQgLTE1LjIgMzU0LjMgLTE4LjUgTCAzNTQuMyAtMTguNSBMIDM2My41IC05LjMgUSAzNTguNiAtNC40IDM1Mi4xIC0xLjcgUSAzNDUuNiAxIDMzNyAxIiBmaWxsPSIjMTYyMDJlIi8+PHBhdGggZD0iTSAzODQuNyAwIEwgMzcxLjYgMCBMIDM3MS42IC00OC4zIEwgMzg0LjcgLTQ4LjMgTCAzODQuNyAwIE0gMzg0LjcgLTI2LjcgTCAzODQuNyAtMjYuNyBMIDM3OS42IC0zMC4xIFEgMzgwLjUgLTM5IDM4NC44IC00NC4xNSBRIDM4OS4xIC00OS4zIDM5Ny4yIC00OS4zIEwgMzk3LjIgLTQ5LjMgUSA0MDAuNyAtNDkuMyA0MDMuNSAtNDguMTUgUSA0MDYuMyAtNDcgNDA4LjYgLTQ0LjQgTCA0MDguNiAtNDQuNCBMIDQwMC40IC0zNSBRIDM5OS4zIC0zNi4yIDM5Ny43NSAtMzYuOCBRIDM5Ni4yIC0zNy40IDM5NC4yIC0zNy40IEwgMzk0LjIgLTM3LjQgUSAzOTAgLTM3LjQgMzg3LjM1IC0zNC43NSBRIDM4NC43IC0zMi4xIDM4NC43IC0yNi43IiBmaWxsPSIjMTYyMDJlIi8+PHBhdGggZD0iTSA0MzUgMSBMIDQzNSAxIFEgNDI3LjQgMSA0MjEuNSAtMi4yNSBRIDQxNS42IC01LjUgNDEyLjE1IC0xMS4yIFEgNDA4LjcgLTE2LjkgNDA4LjcgLTI0LjIgTCA0MDguNyAtMjQuMiBRIDQwOC43IC0zMS40IDQxMi4wNSAtMzcuMDUgUSA0MTUuNCAtNDIuNyA0MjEuMiAtNDYuMDUgUSA0MjcgLTQ5LjQgNDM0LjEgLTQ5LjQgTCA0MzQuMSAtNDkuNCBRIDQ0MS4xIC00OS40IDQ0Ni40NSAtNDYuMjUgUSA0NTEuOCAtNDMuMSA0NTQuODUgLTM3LjY1IFEgNDU3LjkgLTMyLjIgNDU3LjkgLTI1LjMgTCA0NTcuOSAtMjUuMyBRIDQ1Ny45IC0yNCA0NTcuNzUgLTIyLjY1IFEgNDU3LjYgLTIxLjMgNDU3LjIgLTE5LjYgTCA0NTcuMiAtMTkuNiBMIDQxNi42IC0xOS41IEwgNDE2LjYgLTI5LjMgTCA0NTEuMSAtMjkuNCBMIDQ0NS44IC0yNS4zIFEgNDQ1LjYgLTI5LjYgNDQ0LjI1IC0zMi41IFEgNDQyLjkgLTM1LjQgNDQwLjM1IC0zNi45NSBRIDQzNy44IC0zOC41IDQzNC4xIC0zOC41IEwgNDM0LjEgLTM4LjUgUSA0MzAuMiAtMzguNSA0MjcuMyAtMzYuNzUgUSA0MjQuNCAtMzUgNDIyLjg1IC0zMS44NSBRIDQyMS4zIC0yOC43IDQyMS4zIC0yNC40IEwgNDIxLjMgLTI0LjQgUSA0MjEuMyAtMjAgNDIyLjk1IC0xNi43NSBRIDQyNC42IC0xMy41IDQyNy43IC0xMS43NSBRIDQzMC44IC0xMCA0MzQuOSAtMTAgTCA0MzQuOSAtMTAgUSA0MzguNiAtMTAgNDQxLjYgLTExLjI1IFEgNDQ0LjYgLTEyLjUgNDQ2LjggLTE1IEwgNDQ2LjggLTE1IEwgNDU0LjUgLTcuMyBRIDQ1MSAtMy4yIDQ0NS45NSAtMS4xIFEgNDQwLjkgMSA0MzUgMSIgZmlsbD0iIzE2MjAyZSIvPjxwYXRoIGQ9Ik0gNDgyLjYgMS4xIEwgNDgyLjYgMS4xIFEgNDc4LjUgMS4xIDQ3NC41NSAwIFEgNDcwLjYgLTEuMSA0NjcuMyAtMy4wNSBRIDQ2NCAtNSA0NjEuNiAtNy44IEwgNDYxLjYgLTcuOCBMIDQ2OS40IC0xNS43IFEgNDcxLjkgLTEyLjkgNDc1LjIgLTExLjUgUSA0NzguNSAtMTAuMSA0ODIuNSAtMTAuMSBMIDQ4Mi41IC0xMC4xIFEgNDg1LjcgLTEwLjEgNDg3LjM1IC0xMSBRIDQ4OSAtMTEuOSA0ODkgLTEzLjcgTCA0ODkgLTEzLjcgUSA0ODkgLTE1LjcgNDg3LjI1IC0xNi44IFEgNDg1LjUgLTE3LjkgNDgyLjcgLTE4LjY1IFEgNDc5LjkgLTE5LjQgNDc2Ljg1IC0yMC4zNSBRIDQ3My44IC0yMS4zIDQ3MSAtMjIuODUgUSA0NjguMiAtMjQuNCA0NjYuNDUgLTI3LjE1IFEgNDY0LjcgLTI5LjkgNDY0LjcgLTM0LjMgTCA0NjQuNyAtMzQuMyBRIDQ2NC43IC0zOC45IDQ2Ni45NSAtNDIuMyBRIDQ2OS4yIC00NS43IDQ3My40IC00Ny42IFEgNDc3LjYgLTQ5LjUgNDgzLjMgLTQ5LjUgTCA0ODMuMyAtNDkuNSBRIDQ4OS4zIC00OS41IDQ5NC4xNSAtNDcuNCBRIDQ5OSAtNDUuMyA1MDIuMiAtNDEuMSBMIDUwMi4yIC00MS4xIEwgNDk0LjMgLTMzLjIgUSA0OTIuMSAtMzUuOSA0ODkuMzUgLTM3LjEgUSA0ODYuNiAtMzguMyA0ODMuNCAtMzguMyBMIDQ4My40IC0zOC4zIFEgNDgwLjUgLTM4LjMgNDc4Ljk1IC0zNy40IFEgNDc3LjQgLTM2LjUgNDc3LjQgLTM0LjkgTCA0NzcuNCAtMzQuOSBRIDQ3Ny40IC0zMy4xIDQ3OS4xNSAtMzIuMSBRIDQ4MC45IC0zMS4xIDQ4My43IC0zMC4zNSBRIDQ4Ni41IC0yOS42IDQ4OS41NSAtMjguNjUgUSA0OTIuNiAtMjcuNyA0OTUuMzUgLTI2IFEgNDk4LjEgLTI0LjMgNDk5Ljg1IC0yMS41IFEgNTAxLjYgLTE4LjcgNTAxLjYgLTE0LjMgTCA1MDEuNiAtMTQuMyBRIDUwMS42IC03LjIgNDk2LjUgLTMuMDUgUSA0OTEuNCAxLjEgNDgyLjYgMS4xIiBmaWxsPSIjMTYyMDJlIi8+PHBhdGggZD0iTSA1MzAuNiAwIEwgNTE3LjUgMCBMIDUxNy41IC02OC40IEwgNTMwLjYgLTY4LjQgTCA1MzAuNiAwIE0gNTQxLjkgLTM2LjggTCA1MDYuMiAtMzYuOCBMIDUwNi4yIC00OC4zIEwgNTQxLjkgLTQ4LjMgTCA1NDEuOSAtMzYuOCIgZmlsbD0iIzE2MjAyZSIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDU0My41IDApIj48cGF0aCBkPSJNIDE0LjggMSBMIDE0LjggMSBRIDExLjIgMSA4LjkgLTEuNCBRIDYuNiAtMy44IDYuNiAtNy4zIEwgNi42IC03LjMgUSA2LjYgLTEwLjggOC45IC0xMy4yIFEgMTEuMiAtMTUuNiAxNC44IC0xNS42IEwgMTQuOCAtMTUuNiBRIDE4LjMgLTE1LjYgMjAuNiAtMTMuMiBRIDIyLjkgLTEwLjggMjIuOSAtNy4zIEwgMjIuOSAtNy4zIFEgMjIuOSAtMy44IDIwLjYgLTEuNCBRIDE4LjMgMSAxNC44IDEiIGZpbGw9IiMyNTYzZWIiLz48cGF0aCBkPSJNIDQ1LjcgMCBMIDMxLjUgMCBMIDU5LjggLTcwLjMgTCA3MC45IC03MC4zIEwgOTkuMSAwIEwgODQuNiAwIEwgNjIuOCAtNTcuNyBMIDY3LjggLTU3LjcgTCA0NS43IDAgTSA4NC4zIC0xMy4xIEwgNDYuNSAtMTMuMSBMIDQ2LjUgLTI0LjUgTCA4NC4zIC0yNC41IEwgODQuMyAtMTMuMSIgZmlsbD0iIzI1NjNlYiIvPjxwYXRoIGQ9Ik0gMTIxIDAgTCAxMDcuNCAwIEwgMTA3LjQgLTcwLjMgTCAxMjEgLTcwLjMgTCAxMjEgMCIgZmlsbD0iIzI1NjNlYiIvPjwvZz48L2c+PC9nPjwvc3ZnPg==">
+    <span class="tag">BizConnect · Dec 9</span>
+  </header>
+
+  <section class="prize" aria-label="Prize">
+    <h1>Win a free year of ChatGPT Plus.</h1>
+    <div class="ticket">
+      <img alt="" src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIxNzIgMTcyIDM3MiAzNzIiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxwYXRoIGQ9Ik01MDguNzQ5IDMxNy4zOTlDNTE2Ljc3NyAyODcuMzE0IDUwOC45OTEgMjUzLjg4NCA0ODUuMzg5IDIzMC4yODJDNDYxLjc4OCAyMDYuNjgxIDQyOC4zNiAxOTguODk1IDM5OC4yNzMgMjA2LjkyM0MzNzYuMjMxIDE4NC45MjggMzQzLjM5IDE3NC45NTYgMzExLjE0OCAxODMuNTk2QzI3OC45MDYgMTkyLjIzNCAyNTUuNDUgMjE3LjI5MiAyNDcuMzYgMjQ3LjM2MUMyMTcuMjkxIDI1NS40NTEgMTkyLjIzMyAyNzguOTEgMTgzLjU5NSAzMTEuMTQ5QzE3NC45NTcgMzQzLjM5MSAxODQuOTI3IDM3Ni4yMzIgMjA2LjkyNCAzOTguMjc0QzE5OC44OTYgNDI4LjM1OSAyMDYuNjgzIDQ2MS43ODkgMjMwLjI4NCA0ODUuMzkxQzI1My44ODUgNTA4Ljk5MiAyODcuMzEzIDUxNi43NzkgMzE3LjQwMSA1MDguNzVDMzM5LjQ0MiA1MzAuNzQ1IDM3Mi4yODYgNTQwLjcxNyA0MDQuNTI1IDUzMi4wNzlDNDM2Ljc2NyA1MjMuNDQxIDQ2MC4yMjMgNDk4LjM4NCA0NjguMzEzIDQ2OC4zMTVDNDk4LjM4MyA0NjAuMjI0IDUyMy40NCA0MzYuNzY2IDUzMi4wNzggNDA0LjUyNkM1NDAuNzE2IDM3Mi4yODUgNTMwLjc0NyAzMzkuNDQzIDUwOC43NDkgMzE3LjQwMlYzMTcuMzk5Wk00NzAuODk5IDI0NC43NzZDNDg2Ljg5MiAyNjAuNzcgNDkzLjQ4OCAyODIuNjAxIDQ5MC42ODcgMzAzLjQxMkw0MTUuNTc3IDI2MC4wNDZDNDEyLjQxMSAyNTguMjE4IDQwOC41MDkgMjU4LjIxOCA0MDUuMzQ1IDI2MC4wNDZMMzE3LjQwMSAzMTAuODJWMjc3LjUyNkMzMTcuNDAxIDI3NS4xOTEgMzE4LjY1MiAyNzMuMDA1IDMyMC42NzYgMjcxLjgzN0wzODcuNjQ0IDIzMy4xNzRDNDE0LjE3OCAyMTguMzUzIDQ0OC4zNDYgMjIyLjIyMyA0NzAuOTAxIDI0NC43NzZINDcwLjg5OVpNMzU3LjgzNyAzMTEuMTQ0TDM5OC4yNzUgMzM0LjQ5MVYzODEuMTg1TDM1Ny44MzcgNDA0LjUzMkwzMTcuMzk4IDM4MS4xODVWMzM0LjQ5MUwzNTcuODM3IDMxMS4xNDRaTTI2NC43NzYgMjY5LjY5M0MyNjUuMjA3IDIzOS4zMDUgMjg1LjY0NCAyMTEuNjQ5IDMxNi40NTMgMjAzLjM5M0MzMzguMyAxOTcuNTQgMzYwLjUwNSAyMDIuNzQ0IDM3Ny4xMjcgMjE1LjU3M0wzMDIuMDE0IDI1OC45MzdDMjk4Ljg0OCAyNjAuNzY0IDI5Ni44OTggMjY0LjE0NCAyOTYuODk4IDI2Ny43OThWMzY5LjM0NkwyNjguMDY1IDM1Mi42OTlDMjY2LjA0MyAzNTEuNTMxIDI2NC43NzYgMzQ5LjM1MyAyNjQuNzc2IDM0Ny4wMTdWMjY5LjY5MVYyNjkuNjkzWk0yMDMuMzkxIDMxNi40NTRDMjA5LjI0NCAyOTQuNjA4IDIyNC44NTQgMjc3Ljk3OCAyNDQuMjc2IDI2OS45OTlWMzU2LjczQzI0NC4yNzYgMzYwLjM4NCAyNDYuMjI2IDM2My43NjMgMjQ5LjM5MiAzNjUuNTkxTDMzNy4zMzcgNDE2LjM2NUwzMDguNTAzIDQzMy4wMTNDMzA2LjQ4MSA0MzQuMTgxIDMwMy45NjEgNDM0LjE4OCAzMDEuOTM5IDQzMy4wMkwyMzQuOTcxIDM5NC4zNTdDMjA4Ljg2OCAzNzguNzg5IDE5NS4xMzggMzQ3LjI2MSAyMDMuMzkxIDMxNi40NTRaTTI0NC43NzUgNDcwLjlDMjI4Ljc4MSA0NTQuOTA2IDIyMi4xODYgNDMzLjA3NSAyMjQuOTg2IDQxMi4yNjRMMzAwLjA5NiA0NTUuNjNDMzAzLjI2MyA0NTcuNDU3IDMwNy4xNjQgNDU3LjQ1NyAzMTAuMzI4IDQ1NS42M0wzOTguMjczIDQwNC44NTZWNDM4LjE0OUMzOTguMjczIDQ0MC40ODUgMzk3LjAyMiA0NDIuNjcxIDM5NC45OTcgNDQzLjgzOUwzMjguMDI5IDQ4Mi41MDJDMzAxLjQ5NSA0OTcuMzIyIDI2Ny4zMjcgNDkzLjQ1MiAyNDQuNzcyIDQ3MC45SDI0NC43NzVaTTQ1MC44OTcgNDQ1Ljk4MkM0NTAuNDY2IDQ3Ni4zNzEgNDMwLjAyOSA1MDQuMDI3IDM5OS4yMiA1MTIuMjgzQzM3Ny4zNzMgNTE4LjEzNiAzNTUuMTY4IDUxMi45MzIgMzM4LjU0NyA1MDAuMTAyTDQxMy42NTkgNDU2LjczOEM0MTYuODI2IDQ1NC45MTEgNDE4Ljc3NSA0NTEuNTMyIDQxOC43NzUgNDQ3Ljg3N1YzNDYuMzI5TDQ0Ny42MDkgMzYyLjk3N0M0NDkuNjMxIDM2NC4xNDUgNDUwLjg5NyAzNjYuMzIzIDQ1MC44OTcgMzY4LjY1OVY0NDUuOTg1VjQ0NS45ODJaTTUxMi4yODIgMzk5LjIyMUM1MDYuNDI5IDQyMS4wNjggNDkwLjgxOSA0MzcuNjk3IDQ3MS4zOTcgNDQ1LjY3NlYzNTguOTQ2QzQ3MS4zOTcgMzU1LjI5MiA0NjkuNDQ4IDM1MS45MTIgNDY2LjI4MSAzNTAuMDg1TDM3OC4zMzYgMjk5LjMxMUw0MDcuMTcgMjgyLjY2M0M0MDkuMTkyIDI4MS40OTUgNDExLjcxMiAyODEuNDg3IDQxMy43MzQgMjgyLjY1NUw0ODAuNzAyIDMyMS4zMThDNTA2LjgwNSAzMzYuODg3IDUyMC41MzYgMzY4LjQxNSA1MTIuMjgyIDM5OS4yMjFaIiBmaWxsPSJibGFjayIvPgo8L3N2Zz4K">
+      <div><b>ChatGPT <span>Plus</span></b><small>12 months, on us</small></div>
+      <div class="amt">$240<br>value</div>
+    </div>
+  </section>
+
+  <div class="steps" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+
+  <form id="f" novalidate>
+    <!-- 1: follow -->
+    <div class="screen show" id="s1">
+      <h2>Did you follow us on Instagram and LinkedIn?</h2>
+      <p class="lead">Following both is how you enter. It takes ten seconds.</p>
+      <div class="choices" role="radiogroup" aria-label="Did you follow us?">
+        <button type="button" class="choice" data-follow="Yes" role="radio" aria-checked="false"><span class="dot"></span>Yes, I follow both</button>
+        <button type="button" class="choice" data-follow="No" role="radio" aria-checked="false"><span class="dot"></span>Not yet</button>
+      </div>
+    </div>
+
+    <!-- 2: follow first -->
+    <div class="screen" id="s2">
+      <h2>Follow us first, then come back.</h2>
+      <p class="lead">Tap each one, hit Follow, then come back to this page.</p>
+      <div class="handles">
+        <a class="handle" href="https://www.instagram.com/oceancrest.ai/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 34 34" aria-hidden="true"><defs><linearGradient id="ig" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#feda75"/><stop offset=".35" stop-color="#fa7e1e"/><stop offset=".6" stop-color="#d62976"/><stop offset="1" stop-color="#4f5bd5"/></linearGradient></defs><rect width="34" height="34" rx="9" fill="url(#ig)"/><rect x="8" y="8" width="18" height="18" rx="5.5" fill="none" stroke="#fff" stroke-width="2.4"/><circle cx="17" cy="17" r="4.3" fill="none" stroke="#fff" stroke-width="2.4"/><circle cx="22.6" cy="11.4" r="1.4" fill="#fff"/></svg>
+          <div><b>@oceancrest.ai</b><small>Instagram</small></div><span class="go">Follow ↗</span>
+        </a>
+        <a class="handle" href="https://www.linkedin.com/search/results/companies/?keywords=OceanCrest.AI" target="_blank" rel="noopener">
+          <svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="7" fill="#0a66c2"/><rect x="8" y="13.5" width="4" height="12.5" fill="#fff"/><circle cx="10" cy="9.6" r="2.4" fill="#fff"/><path d="M15.5 13.5h3.8v1.8c.6-1.1 2-2.1 4-2.1 3.6 0 4.2 2.3 4.2 5.4V26h-4v-6.6c0-1.6 0-3.4-2.1-3.4s-2 1.5-2 3.3V26h-3.9z" fill="#fff"/></svg>
+          <div><b>OceanCrest.AI</b><small>LinkedIn</small></div><span class="go">Follow ↗</span>
+        </a>
+      </div>
+      <div class="row">
+        <button type="button" class="btn ghost" data-back="s1">Back</button>
+        <button type="button" class="btn" id="followed">I followed both</button>
+      </div>
+    </div>
+
+    <!-- 3: details -->
+    <div class="screen" id="s3">
+      <h2>Great, you're almost in.</h2>
+      <p class="lead">We'll only use this to tell you if you win.</p>
+      <div class="field" id="fName"><label for="name">Your name <span class="req">*</span></label>
+        <input id="name" type="text" autocomplete="name" required><div class="msg">Please add your name.</div></div>
+      <div class="field" id="fEmail"><label for="email">Your work email <span class="req">*</span></label>
+        <input id="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" required>
+        <div class="msg" id="emailMsg">Please use your work email, not Gmail, Yahoo, iCloud, etc.</div></div>
+      <div class="field" id="fBiz"><label for="biz">Your business <span class="req">*</span></label>
+        <input id="biz" type="text" autocomplete="organization" required><div class="msg">Please add your business name.</div></div>
+      <div class="field"><label for="task">What's one task that eats up your week? <span class="opt">(optional)</span></label>
+        <textarea id="task"></textarea></div>
+      <div class="field"><label>Want Currents, our weekly email on AI at work?</label>
+        <div class="pills" role="radiogroup">
+          <button type="button" class="pill" data-cur="Yes, sign me up">Yes, sign me up</button>
+          <button type="button" class="pill" data-cur="No thanks">No thanks</button>
+        </div></div>
+      <div class="row">
+        <button type="button" class="btn ghost" data-back="s1">Back</button>
+        <button type="submit" class="btn" id="go">Enter the giveaway</button>
+      </div>
+    </div>
+
+    <!-- 4: done -->
+    <div class="screen" id="s4">
+      <div class="done">
+        <div class="check"><svg viewBox="0 0 38 38" aria-hidden="true"><path d="M9 20l7 7 13-15" fill="none" stroke="#2563eb" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h2>You're in. Good luck!</h2>
+        <p class="lead">We draw the winner at 12:30. You don't have to stay, we'll email you if it's you.</p>
+        <span class="when">DRAW · 12:30 PM</span>
+      </div>
+      <div class="fallback" id="fb">Your entry may not have gone through. <a id="fbLink" href="#" target="_blank" rel="noopener">Tap here to finish it on our backup form ↗</a></div>
+    </div>
+  </form>
+
+  <footer>No purchase needed. One entry per person. Must follow both accounts to win. Hosted by OceanCrest.AI at the BizConnect "New Year, New You" expo.</footer>
+</div>
+<iframe name="gf" title="submit"></iframe>
+<script>
+{
+const GF="https://docs.google.com/forms/d/e/1FAIpQLSfXgIsizscQYgitbHZZxIDJ1GYuJ81CyHS3K-wTh0vradFG_w/";
+const E={follow:"entry.1064461033",name:"entry.2078938724",email:"entry.1423382335",biz:"entry.712757759",task:"entry.706334653",cur:"entry.1433882188"};
+const PERSONAL=["gmail","googlemail","yahoo","ymail","rocketmail","hotmail","outlook","live","msn","aol","icloud","me","mac","protonmail","proton","pm","gmx","yandex","hey"];
+const PERSONAL_FULL=["mail.com","zoho.com","comcast.net","verizon.net","att.net","sbcglobal.net","optonline.net","optimum.net","cox.net","charter.net","earthlink.net","aim.com"];
+const $=id=>document.getElementById(id);
+const bars=[...document.querySelectorAll('.steps i')];
+let cur="";
+function show(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('show',s.id===id));
+  const n={s1:1,s2:1,s3:2,s4:3}[id];bars.forEach((b,i)=>b.classList.toggle('on',i<n));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('[data-follow]').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('[data-follow]').forEach(x=>{x.classList.toggle('sel',x===b);x.setAttribute('aria-checked',x===b)});
+  setTimeout(()=>show(b.dataset.follow==="Yes"?"s3":"s2"),180);
+}));
+$('followed').addEventListener('click',()=>show('s3'));
+document.querySelectorAll('[data-back]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.back)));
+document.querySelectorAll('[data-cur]').forEach(b=>b.addEventListener('click',()=>{
+  cur=cur===b.dataset.cur?"":b.dataset.cur;
+  document.querySelectorAll('[data-cur]').forEach(x=>x.classList.toggle('sel',x.dataset.cur===cur));
+}));
+function emailOk(v){
+  v=v.trim().toLowerCase();
+  const m=v.match(/^[^@\s]+@([^@\s]+\.[a-z]{2,})$/);
+  if(!m)return "Please enter a valid email, like you@yourbusiness.com.";
+  const d=m[1];
+  if(PERSONAL_FULL.includes(d)||PERSONAL.includes(d.split('.')[0]))return "Please use your work email, not Gmail, Yahoo, iCloud, etc.";
+  return "";
+}
+function check(){
+  let ok=true;
+  for(const [f,i] of [['fName','name'],['fBiz','biz']]){const bad=!$(i).value.trim();$(f).classList.toggle('bad',bad);if(bad)ok=false}
+  const em=emailOk($('email').value);$('emailMsg').textContent=em||$('emailMsg').textContent;$('fEmail').classList.toggle('bad',!!em);if(em)ok=false;
+  return ok;
+}
+['name','email','biz'].forEach(i=>$(i).addEventListener('input',()=>{if($(i).closest('.field').classList.contains('bad'))check()}));
+function vals(){return{follow:"Yes",name:$('name').value.trim(),email:$('email').value.trim(),biz:$('biz').value.trim(),task:$('task').value.trim(),cur}}
+$('f').addEventListener('submit',e=>{
+  e.preventDefault();
+  if(!check()){document.querySelector('.field.bad input')?.focus();return}
+  const v=vals();$('go').disabled=true;$('go').textContent="Entering…";
+  const post=document.createElement('form');post.method="POST";post.action=GF+"formResponse";post.target="gf";post.style.display="none";
+  const add=(k,val)=>{const i=document.createElement('input');i.type="hidden";i.name=k;i.value=val;post.appendChild(i)};
+  for(const k in E)if(v[k])add(E[k],v[k]);
+  add("pageHistory","0,2");
+  const q=new URLSearchParams({usp:"pp_url"});for(const k in E)if(v[k])q.set(E[k],v[k]);
+  $('fbLink').href=GF+"viewform?"+q.toString();
+  let landed=false;
+  document.querySelector('iframe[name=gf]').onload=()=>{landed=true};
+  document.body.appendChild(post);
+  try{post.submit()}catch(err){}
+  setTimeout(()=>{show('s4');if(!landed)$('fb').style.display='block'},1600);
+});
+}
+</script>
+</body>
+</html>
