@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Win ChatGPT Plus</title>
-<meta name="claude:search" content="A short raffle entry form for an expo booth giveaway: win a free year of ChatGPT Plus. Visitors confirm they follow the company on Instagram and LinkedIn, then enter their name and work email. Clean white page with blue accents, one calm column, pill buttons, phone-first.">
+<meta name="claude:search" content="A short raffle entry form for an expo booth giveaway: win a free year of ChatGPT Plus. Visitors confirm they follow the company on Instagram and LinkedIn, then enter their name and email. Clean white page with blue accents, one calm column, pill buttons, phone-first.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;500&family=Geist:wght@400;500;600&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
@@ -145,9 +145,9 @@ iframe[name=gf]{display:none}
       <p class="lead">We'll only use this to tell you if you win.</p>
       <div class="field" id="fName"><label for="name">Your name <span class="req">*</span></label>
         <input id="name" type="text" autocomplete="name" required><div class="msg">Please add your name.</div></div>
-      <div class="field" id="fEmail"><label for="email">Your work email <span class="req">*</span></label>
+      <div class="field" id="fEmail"><label for="email">Your email <span class="req">*</span></label>
         <input id="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" required>
-        <div class="msg" id="emailMsg">Please use your work email, not Gmail, Yahoo, iCloud, etc.</div></div>
+        <div class="msg" id="emailMsg">Please enter a valid email, like you@yourbusiness.com.</div></div>
       <div class="field"><label>What eats up your week? <span class="opt">(optional, pick any)</span></label>
         <div class="pills" id="tasks">
           <button type="button" class="pill" data-task="Email and inbox">Email and inbox</button>
@@ -218,7 +218,6 @@ function emailOk(v){
   const m=v.match(/^[^@\s]+@([^@\s]+\.[a-z]{2,})$/);
   if(!m)return "Please enter a valid email, like you@yourbusiness.com.";
   const d=m[1];
-  if(PERSONAL_FULL.includes(d)||PERSONAL.includes(d.split('.')[0]))return "Please use your work email, not Gmail, Yahoo, iCloud, etc.";
   return "";
 }
 function check(){
