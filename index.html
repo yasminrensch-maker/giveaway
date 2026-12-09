@@ -142,8 +142,16 @@ iframe[name=gf]{display:none}
         <div class="msg" id="emailMsg">Please use your work email, not Gmail, Yahoo, iCloud, etc.</div></div>
       <div class="field" id="fBiz"><label for="biz">Your business <span class="req">*</span></label>
         <input id="biz" type="text" autocomplete="organization" required><div class="msg">Please add your business name.</div></div>
-      <div class="field"><label for="task">What's one task that eats up your week? <span class="opt">(optional)</span></label>
-        <textarea id="task"></textarea></div>
+      <div class="field"><label>What eats up your week? <span class="opt">(optional, pick any)</span></label>
+        <div class="pills" id="tasks">
+          <button type="button" class="pill" data-task="Email and inbox">Email and inbox</button>
+          <button type="button" class="pill" data-task="Scheduling">Scheduling</button>
+          <button type="button" class="pill" data-task="Social media posts">Social media posts</button>
+          <button type="button" class="pill" data-task="Quotes and invoices">Quotes and invoices</button>
+          <button type="button" class="pill" data-task="Customer follow-ups">Customer follow-ups</button>
+          <button type="button" class="pill" data-task="Data entry and reports">Data entry and reports</button>
+          <button type="button" class="pill" data-task="Something else">Something else</button>
+        </div></div>
       <div class="field"><label>Want Currents, our weekly email on AI at work?</label>
         <div class="pills" role="radiogroup">
           <button type="button" class="pill" data-cur="Yes, sign me up">Yes, sign me up</button>
@@ -194,6 +202,11 @@ document.querySelectorAll('[data-cur]').forEach(b=>b.addEventListener('click',()
   cur=cur===b.dataset.cur?"":b.dataset.cur;
   document.querySelectorAll('[data-cur]').forEach(x=>x.classList.toggle('sel',x.dataset.cur===cur));
 }));
+const tasks=new Set();
+document.querySelectorAll('[data-task]').forEach(b=>{b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>{
+  const t=b.dataset.task;tasks.has(t)?tasks.delete(t):tasks.add(t);
+  b.classList.toggle('sel',tasks.has(t));b.setAttribute('aria-pressed',tasks.has(t));
+})});
 function emailOk(v){
   v=v.trim().toLowerCase();
   const m=v.match(/^[^@\s]+@([^@\s]+\.[a-z]{2,})$/);
@@ -209,7 +222,7 @@ function check(){
   return ok;
 }
 ['name','email','biz'].forEach(i=>$(i).addEventListener('input',()=>{if($(i).closest('.field').classList.contains('bad'))check()}));
-function vals(){return{follow:"Yes",name:$('name').value.trim(),email:$('email').value.trim(),biz:$('biz').value.trim(),task:$('task').value.trim(),cur}}
+function vals(){return{follow:"Yes",name:$('name').value.trim(),email:$('email').value.trim(),biz:$('biz').value.trim(),task:[...tasks].join(', '),cur}}
 $('f').addEventListener('submit',e=>{
   e.preventDefault();
   if(!check()){document.querySelector('.field.bad input')?.focus();return}
